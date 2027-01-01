@@ -24,6 +24,7 @@ the chosen language (head.html).
 
     {% include footer.html %}
     {% include share-button.html %}
+    {% if page.collection == "posts" %}{% include quote-share.html %}{% endif %}
     {% include shortcuts.html %}
     {% include melt-filter.html %}
 
@@ -35,5 +36,6 @@ the chosen language (head.html).
     <script src="{{ "/assets/js/melt.js" | relative_url }}" defer></script>
     <script src="{{ "/assets/js/constellation.js" | relative_url }}" defer></script>
     <script src="{{ "/assets/js/sidenotes.js" | relative_url }}" defer></script>
+    {% if page.collection == "posts" %}<script src="{{ "/assets/js/quote-share.js" | relative_url }}" defer></script>{% endif %}
   </body>
 </html>

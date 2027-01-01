@@ -1,0 +1,10 @@
+{%- comment -%}
+The button quote-share.js shows by a text selection in a post (#78). Its label
+follows the chosen language like the rest of the interface; data-read is the
+line put before the link, in the post's own language, because it goes out with
+a quote from this text.
+{%- endcomment -%}
+<button class="quote-share" id="quote-share" type="button" hidden data-read="{{ site.data.i18n.quote_read[page.lang] }}">
+  <span class="quote-share-label">{% include t.html key="quote_share" %}</span>
+  <span class="quote-share-done" role="status">{% include t.html key="quote_copied" %}</span>
+</button>
