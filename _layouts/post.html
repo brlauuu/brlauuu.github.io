@@ -36,10 +36,7 @@ layout: default
     </div>
     {% endif %}
     {% if page.collection == "posts" %}
-      {% comment %} Body words only: the footnote list is references, not reading. 200 words per minute. {% endcomment %}
-      {% assign words = content | split: '<div class="footnotes"' | first | strip_html | number_of_words %}
-      {% assign minutes = words | divided_by: 200.0 | ceil | at_least: 1 %}
-      <div class="post-reading">{{ words }}{% include t.html key="words" %}{{ minutes }}{% include t.html key="min_read" %}</div>
+      <div class="post-reading">{% include reading-time.html html=content %}</div>
     {% endif %}
   </div>
   {% endif %}

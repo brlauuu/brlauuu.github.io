@@ -5,10 +5,16 @@ a link; the date and excerpt are plain text (see issue #5).
 {% endcomment %}
 <article class="catalogue-item{% if include.last %} is-lang-last{% endif %}" data-langs="{{ post.lang }}">
   <div>
-    {% if include.sticky == 'true' %}
-    <span class="catalogue-pinned">{% include t.html key="pinned" %} &middot;</span>
-    {% endif %}
-    {% include date.html date=post.date class="catalogue-time" %}
+    {% comment %} One row: the date on the left, the reading time flushed right at its height (#77). {% endcomment %}
+    <div class="catalogue-meta">
+      <div>
+        {% if include.sticky == 'true' %}
+        <span class="catalogue-pinned">{% include t.html key="pinned" %} &middot;</span>
+        {% endif %}
+        {% include date.html date=post.date class="catalogue-time" %}
+      </div>
+      <div class="post-reading catalogue-reading">{% include reading-time.html html=post.content %}</div>
+    </div>
     <h1 class="catalogue-title"><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a></h1>
     <div class="catalogue-line"></div>
 
