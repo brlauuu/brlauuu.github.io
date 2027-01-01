@@ -29,7 +29,7 @@ _includes/       # Custom HTML includes (head, navigation, theme-toggle, shortcu
 _layouts/        # Custom layouts (default, home)
 assets/
   css/           # Custom CSS (theme.css, projects.css)
-  js/            # JavaScript files (theme.js, shortcuts.js, sidenotes.js, project-stats.js, share-button.js, backdrop.js, constellation.js, lang.js)
+  js/            # JavaScript files (theme.js, shortcuts.js, sidenotes.js, project-stats.js, share-button.js, quote-share.js, backdrop.js, constellation.js, lang.js)
 _config.yml      # Jekyll configuration
 index.html       # Homepage with recent posts
 ```
@@ -316,6 +316,26 @@ number again closes it; resize re-places it. The active number gets `is-active`.
 in `theme.css` next to the share button, with rainbow left rule under color and square
 pixel variants at the end. Pure helpers `noteIdFor`, `placement`, `citingBlock`,
 `nextLineIndex` are tested in `_tests/sidenotes.test.cjs`.
+
+### Sharing a quote
+
+Selecting text in a post shows a small "Copy quote" button by the selection
+(`_includes/quote-share.html`, rendered by the default layout on posts only, and
+`assets/js/quote-share.js`). A click copies the selected text in straight quotation marks,
+a blank line, and the `quote_read` line ("Read the rest at", "Ceo tekst na", "Цео текст на")
+followed by the address of the page without query or fragment, so a reader on brlauuu.dev
+shares a brlauuu.dev link. The line is in the post's own language (`data-read` on the button);
+the button's label and its "Copied" state follow the chosen language through `t.html`.
+Footnote numbers and an open side note are left out of the quote, and the text is folded to
+one line. The button waits 150 ms after the selection rests and never shows while the pointer
+is down; it sits centred above the selection's first line, or under its last line on
+`(pointer: coarse)` where the system menu is above, flips when that side has no room, and is
+placed in document coordinates so it scrolls with the text. Escape, a collapsed selection or
+a selection outside `.post` hides it; after copying it says "Copied" for 1.2 s. Styles sit
+next to the share button in `theme.css` (same tooltip colors; square and `--pixel-font` under
+pixel style). Pure helpers `cleanText`, `quoteFor`, `shareUrl`, `place` are tested in
+`_tests/quote-share.test.cjs`; `node _tests/tools/quote-share-check.cjs <base>` drives it in
+a browser, clipboard included.
 
 ### Keyboard shortcuts
 
