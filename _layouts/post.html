@@ -5,11 +5,9 @@ layout: default
 <div class="post">
   <div class="post-info">
     {% include t.html key="written_by" %}
-    {% if page.author %}
-        {{ page.author }}
-    {% else %}
-        {{ site.author.name }}
-    {% endif %}
+    {% comment %}First name only (#76); `author` keeps the full name for the feed and SEO tags.
+    A post names its author in its own script; a page follows the chosen language.{% endcomment %}
+    {% if page.author %}{{ page.author | split: " " | first }}{% else %}{% include t.html key="author_first" %}{% endif %}
 
     {% if page.date %}
       <br>
