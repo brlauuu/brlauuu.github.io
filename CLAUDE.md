@@ -351,6 +351,17 @@ The pure helpers (`ignores`, `readBindings`, `step`) are tested in
 with pixel and color variants at the end of the file. To add a shortcut, add a row to
 the include; nothing in the script needs to change.
 
+### Logo
+
+The mark is a stem with a half-full bowl and a bar to the left of the stem: it reads as b from
+the top, as р (Cyrillic r) from the bottom, and the bar is the stroke of Đ. Sources are in
+`assets/images/logo/`: `mark.svg` is the bare mark and the tab icon (`<link rel="icon"
+type="image/svg+xml">` in `_includes/head.html`); its embedded style turns it white under
+`prefers-color-scheme: dark`, so it follows the browser, not the site's own theme switch.
+`tile.svg` is the mark in white on a dark rounded tile; `favicon.ico` (16, 32, 48 px) and
+`apple-touch-icon.png` (180 px, square corners) in the root are rendered from it and must be
+regenerated when the mark changes. The nav shows the site title as text, without the mark.
+
 ### Assets
 - CSS: `assets/css/`
 - JavaScript: `assets/js/`
