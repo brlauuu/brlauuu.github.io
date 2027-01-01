@@ -250,6 +250,20 @@ pre {
   font-style: italic;
 }
 
+/* Home page: the same reading time sits on the date's row, flushed right and
+   a step smaller so it stays quieter than the date (catalogue_item.html). */
+.catalogue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1.5rem;
+}
+
+.catalogue-reading {
+  font-size: 0.85em;
+}
+
 /* "AI translated" notice under a post's title (post.html, ai_translated in front matter). */
 .ai-notice {
   margin: 1rem 0;

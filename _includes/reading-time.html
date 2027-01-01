@@ -1,0 +1,8 @@
+{%- comment -%}
+Word count and minutes to read for include.html, a post's rendered body, in
+every language. Body words only: the footnote list is references, not reading.
+200 words per minute, rounded up.
+{%- endcomment -%}
+{%- assign words = include.html | split: '<div class="footnotes"' | first | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200.0 | ceil | at_least: 1 -%}
+{{ words }}{% include t.html key="words" %}{{ minutes }}{% include t.html key="min_read" %}
