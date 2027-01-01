@@ -4,6 +4,12 @@
 
   {% seo %}
 
+  <!-- Logo (assets/images/logo/): the SVG follows the browser's light or dark setting;
+       favicon.ico and the touch icon are the same mark on a dark tile for browsers that need them. -->
+  <link rel="icon" href="{{ "/favicon.ico" | relative_url }}" sizes="48x48">
+  <link rel="icon" href="{{ "/assets/images/logo/mark.svg" | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ "/apple-touch-icon.png" | relative_url }}">
+
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="stylesheet" href="{{ "/assets/css/theme.css" | relative_url }}">
   {% if page.layout == 'home' %}
