@@ -5,6 +5,7 @@ archive:       { en: "Archive", yu: "Arhiva", sr: "Архива" }
 tags:          { en: "Tags", yu: "Kategorije", sr: "Категорије" }
 about:         { en: "About", yu: "O meni", sr: "О мени" }
 written_by:    { en: "Written by", yu: "Autor", sr: "Аутор" }
+author_first:  { en: "Đorđe", yu: "Đorđe", sr: "Ђорђе" }
 "on":          { en: "on&nbsp;", yu: "", sr: "" }
 words:         { en: "&nbsp;words, ~", yu: "&nbsp;reči, ~", sr: "&nbsp;речи, ~" }
 min_read:      { en: "&nbsp;min read", yu: "&nbsp;min čitanja", sr: "&nbsp;мин читања" }
